@@ -1,0 +1,2015 @@
+{
+  "clientId": "90a1e414-e414-51e4145c9b4-81e4145c9b46b8d-46b8ddb9",
+  "currentIndex": 0,
+  "tabs": [
+    {
+      "name": "交互测试",
+      "icon": "icon-robot",
+      "type": "blank",
+      "componentIndex": 3,
+      "storage": {
+        "activeNames": [
+          0
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "给我一个基因富集分析的流程图， 不要一条路画到底，要有适当的支路，而且要足够详尽，最终渲染为pdf",
+            "extraInfo": {
+              "created": 1756205999709,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "我来为您创建一个详细的基因富集分析流程图，包含适当的支路和详细步骤。",
+            "tool_calls": [
+              {
+                "id": "call_0_7334c24b-709e-41bd-ac31-17dde880bb2c",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "create_flowchart",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"description\": \"Detailed gene enrichment analysis workflow with multiple pathways and decision points\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206005650,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_7334c24b-709e-41bd-ac31-17dde880bb2c",
+            "content": [
+              {
+                "type": "text",
+                "text": "Flowchart 'gene_enrichment_analysis' created successfully with 0 nodes and 0 edges"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206005670,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 983,
+                "completion_tokens": 56,
+                "total_tokens": 1039,
+                "prompt_tokens_details": {
+                  "cached_tokens": 896
+                },
+                "prompt_cache_hit_tokens": 896,
+                "prompt_cache_miss_tokens": 87
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "现在我将添加详细的节点和支路：",
+            "tool_calls": [
+              {
+                "id": "call_0_ccae3423-4cf2-4cd4-9804-05d3606eebf7",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"start\", \"label\": \"开始基因富集分析\", \"shape\": \"ellipse\", \"fillcolor\": \"lightgreen\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206011506,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_ccae3423-4cf2-4cd4-9804-05d3606eebf7",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'start' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206011522,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 1072,
+                "completion_tokens": 61,
+                "total_tokens": 1133,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1024
+                },
+                "prompt_cache_hit_tokens": 1024,
+                "prompt_cache_miss_tokens": 48
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_1221666b-cbf8-4353-a289-0f66959a6806",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"data_input\", \"label\": \"数据输入\\n- 差异表达基因列表\\n- 背景基因集\\n- 基因注释数据库\", \"shape\": \"parallelogram\", \"fillcolor\": \"lightblue\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206017708,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_1221666b-cbf8-4353-a289-0f66959a6806",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'data_input' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206017723,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 1162,
+                "completion_tokens": 69,
+                "total_tokens": 1231,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1088
+                },
+                "prompt_cache_hit_tokens": 1088,
+                "prompt_cache_miss_tokens": 74
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_45a04d75-b300-404d-ba36-4a880906d910",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"quality_check\", \"label\": \"数据质量检查\\n- 基因ID格式统一\\n- 去除重复基因\\n- 检查注释完整性\", \"shape\": \"diamond\", \"fillcolor\": \"lightyellow\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206023781,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_45a04d75-b300-404d-ba36-4a880906d910",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'quality_check' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206023811,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 1261,
+                "completion_tokens": 70,
+                "total_tokens": 1331,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1216
+                },
+                "prompt_cache_hit_tokens": 1216,
+                "prompt_cache_miss_tokens": 45
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_ed49d1f0-d57c-42dc-94da-1e7105aa54fe",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"data_clean\", \"label\": \"数据清洗\\n- 标准化基因ID\\n- 过滤低质量数据\\n- 补充缺失注释\", \"shape\": \"box\", \"fillcolor\": \"lightcyan\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206030072,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_ed49d1f0-d57c-42dc-94da-1e7105aa54fe",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'data_clean' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206030095,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 1361,
+                "completion_tokens": 69,
+                "total_tokens": 1430,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1280
+                },
+                "prompt_cache_hit_tokens": 1280,
+                "prompt_cache_miss_tokens": 81
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_b1f912eb-c483-48f9-a5f6-28d743c5c022",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"method_selection\", \"label\": \"富集分析方法选择\", \"shape\": \"diamond\", \"fillcolor\": \"lightyellow\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206035476,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_b1f912eb-c483-48f9-a5f6-28d743c5c022",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'method_selection' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206035496,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 1461,
+                "completion_tokens": 53,
+                "total_tokens": 1514,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1408
+                },
+                "prompt_cache_hit_tokens": 1408,
+                "prompt_cache_miss_tokens": 53
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_07547bc3-10fc-4a1e-9d09-60e0e9a9c1bb",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"go_analysis\", \"label\": \"GO富集分析\\n- 生物过程 (BP)\\n- 细胞组分 (CC)\\n- 分子功能 (MF)\", \"shape\": \"box\", \"fillcolor\": \"lightpink\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206041837,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_07547bc3-10fc-4a1e-9d09-60e0e9a9c1bb",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'go_analysis' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206041856,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 1545,
+                "completion_tokens": 76,
+                "total_tokens": 1621,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1472
+                },
+                "prompt_cache_hit_tokens": 1472,
+                "prompt_cache_miss_tokens": 73
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_05bead46-5e39-4a24-8fbb-4c385b052b26",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"kegg_analysis\", \"label\": \"KEGG通路富集分析\\n- 代谢通路\\n- 信号通路\\n- 疾病通路\", \"shape\": \"box\", \"fillcolor\": \"lightpink\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206048100,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_05bead46-5e39-4a24-8fbb-4c385b052b26",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'kegg_analysis' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206048123,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 1652,
+                "completion_tokens": 72,
+                "total_tokens": 1724,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1600
+                },
+                "prompt_cache_hit_tokens": 1600,
+                "prompt_cache_miss_tokens": 52
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_47a61ade-ff1b-41e2-83ed-8e0d19b1669f",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"reactome_analysis\", \"label\": \"Reactome通路分析\\n- 详细生化反应\\n- 分子相互作用\", \"shape\": \"box\", \"fillcolor\": \"lightpink\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206054266,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_47a61ade-ff1b-41e2-83ed-8e0d19b1669f",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'reactome_analysis' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206054288,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 1756,
+                "completion_tokens": 65,
+                "total_tokens": 1821,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1664
+                },
+                "prompt_cache_hit_tokens": 1664,
+                "prompt_cache_miss_tokens": 92
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_f7accaef-eadf-433f-810b-c09e18ef3482",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"statistical_test\", \"label\": \"统计检验方法\\n- 超几何检验\\n- Fisher精确检验\\n- 卡方检验\", \"shape\": \"diamond\", \"fillcolor\": \"lightyellow\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206061094,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_f7accaef-eadf-433f-810b-c09e18ef3482",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'statistical_test' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206061118,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 1853,
+                "completion_tokens": 69,
+                "total_tokens": 1922,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1792
+                },
+                "prompt_cache_hit_tokens": 1792,
+                "prompt_cache_miss_tokens": 61
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_0da41913-4b5b-47b7-b860-acfad94a3be0",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"multiple_testing\", \"label\": \"多重检验校正\\n- Bonferroni校正\\n- FDR (BH方法)\\n- Holm校正\", \"shape\": \"box\", \"fillcolor\": \"lightcyan\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206067420,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_0da41913-4b5b-47b7-b860-acfad94a3be0",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'multiple_testing' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206067446,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 1953,
+                "completion_tokens": 69,
+                "total_tokens": 2022,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1920
+                },
+                "prompt_cache_hit_tokens": 1920,
+                "prompt_cache_miss_tokens": 33
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_470f0590-4d9b-48dc-a6c0-6e6fd7143832",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"result_evaluation\", \"label\": \"结果评估\\n- 显著性阈值 (p<0.05)\\n- 富集倍数 (Fold Enrichment)\\n- FDR值\", \"shape\": \"diamond\", \"fillcolor\": \"lightyellow\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206074168,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_470f0590-4d9b-48dc-a6c0-6e6fd7143832",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'result_evaluation' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206074188,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2053,
+                "completion_tokens": 80,
+                "total_tokens": 2133,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1984
+                },
+                "prompt_cache_hit_tokens": 1984,
+                "prompt_cache_miss_tokens": 69
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_6a80b120-da60-4c8d-8f24-6ffbf732ad3d",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"visualization\", \"label\": \"结果可视化\\n- 条形图\\n- 气泡图\\n- 网络图\\n- 通路图\", \"shape\": \"box\", \"fillcolor\": \"lightgreen\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206080749,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_6a80b120-da60-4c8d-8f24-6ffbf732ad3d",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'visualization' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206080774,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2164,
+                "completion_tokens": 69,
+                "total_tokens": 2233,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2112
+                },
+                "prompt_cache_hit_tokens": 2112,
+                "prompt_cache_miss_tokens": 52
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_42aa1181-0840-47b0-bb63-b57155c14ff5",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"biological_interpretation\", \"label\": \"生物学解释\\n- 功能模块识别\\n- 通路相互作用\\n- 生物学意义分析\", \"shape\": \"box\", \"fillcolor\": \"lightblue\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206087281,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_42aa1181-0840-47b0-bb63-b57155c14ff5",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'biological_interpretation' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206087307,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2263,
+                "completion_tokens": 68,
+                "total_tokens": 2331,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2176
+                },
+                "prompt_cache_hit_tokens": 2176,
+                "prompt_cache_miss_tokens": 87
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_867e564c-5fa3-43bd-8403-609dac77a81a",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"report_generation\", \"label\": \"报告生成\\n- 富集结果表格\\n- 统计摘要\\n- 可视化图表\", \"shape\": \"box\", \"fillcolor\": \"lightgreen\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206093450,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_867e564c-5fa3-43bd-8403-609dac77a81a",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'report_generation' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206093478,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2363,
+                "completion_tokens": 67,
+                "total_tokens": 2430,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2304
+                },
+                "prompt_cache_hit_tokens": 2304,
+                "prompt_cache_miss_tokens": 59
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_a5370296-a3ae-451d-b8cb-1ec5f53c5b6c",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_node",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"node_id\": \"end\", \"label\": \"分析完成\", \"shape\": \"ellipse\", \"fillcolor\": \"lightgreen\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206098776,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_a5370296-a3ae-451d-b8cb-1ec5f53c5b6c",
+            "content": [
+              {
+                "type": "text",
+                "text": "Node 'end' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206098803,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2461,
+                "completion_tokens": 49,
+                "total_tokens": 2510,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2368
+                },
+                "prompt_cache_hit_tokens": 2368,
+                "prompt_cache_miss_tokens": 93
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "现在添加所有的边和支路：",
+            "tool_calls": [
+              {
+                "id": "call_0_a4eb30a9-0c5b-4e59-aae0-e49e26324e46",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"start\", \"to_node\": \"data_input\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206103988,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_a4eb30a9-0c5b-4e59-aae0-e49e26324e46",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'start' to 'data_input' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206104021,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2539,
+                "completion_tokens": 43,
+                "total_tokens": 2582,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2496
+                },
+                "prompt_cache_hit_tokens": 2496,
+                "prompt_cache_miss_tokens": 43
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_11050312-4a2e-43bc-99dd-5115464615ee",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"data_input\", \"to_node\": \"quality_check\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206108606,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_11050312-4a2e-43bc-99dd-5115464615ee",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'data_input' to 'quality_check' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206108619,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2617,
+                "completion_tokens": 36,
+                "total_tokens": 2653,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2560
+                },
+                "prompt_cache_hit_tokens": 2560,
+                "prompt_cache_miss_tokens": 57
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_4c45e1f2-9588-41ee-91db-bbce2c27d4cb",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"quality_check\", \"to_node\": \"data_clean\", \"label\": \"数据需要清洗\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206113546,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_4c45e1f2-9588-41ee-91db-bbce2c27d4cb",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'quality_check' to 'data_clean' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206113574,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2689,
+                "completion_tokens": 45,
+                "total_tokens": 2734,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2624
+                },
+                "prompt_cache_hit_tokens": 2624,
+                "prompt_cache_miss_tokens": 65
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_b7053f68-b3fe-4bf7-be64-b50065ef72ad",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"quality_check\", \"to_node\": \"method_selection\", \"label\": \"数据质量良好\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206118954,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_b7053f68-b3fe-4bf7-be64-b50065ef72ad",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'quality_check' to 'method_selection' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206118981,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2771,
+                "completion_tokens": 45,
+                "total_tokens": 2816,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2688
+                },
+                "prompt_cache_hit_tokens": 2688,
+                "prompt_cache_miss_tokens": 83
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_2b6723c0-b1d3-44d1-bed5-4a9f4a81f4f2",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"data_clean\", \"to_node\": \"method_selection\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206124252,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_2b6723c0-b1d3-44d1-bed5-4a9f4a81f4f2",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'data_clean' to 'method_selection' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206124272,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2853,
+                "completion_tokens": 38,
+                "total_tokens": 2891,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2752
+                },
+                "prompt_cache_hit_tokens": 2752,
+                "prompt_cache_miss_tokens": 101
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_4f1a8aa5-9036-4238-9664-b4334a800bb8",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"method_selection\", \"to_node\": \"go_analysis\", \"label\": \"选择GO分析\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206129514,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_4f1a8aa5-9036-4238-9664-b4334a800bb8",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'method_selection' to 'go_analysis' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206129543,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 2929,
+                "completion_tokens": 46,
+                "total_tokens": 2975,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2880
+                },
+                "prompt_cache_hit_tokens": 2880,
+                "prompt_cache_miss_tokens": 49
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_17f961fc-bd86-4795-8d41-b8cb2f318fc4",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"method_selection\", \"to_node\": \"kegg_analysis\", \"label\": \"选择KEGG分析\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206135168,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_17f961fc-bd86-4795-8d41-b8cb2f318fc4",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'method_selection' to 'kegg_analysis' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206135207,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3013,
+                "completion_tokens": 49,
+                "total_tokens": 3062,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2944
+                },
+                "prompt_cache_hit_tokens": 2944,
+                "prompt_cache_miss_tokens": 69
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_2551a258-8cf4-4954-befc-8be9837faf62",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"method_selection\", \"to_node\": \"reactome_analysis\", \"label\": \"选择Reactome分析\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206140440,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_2551a258-8cf4-4954-befc-8be9837faf62",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'method_selection' to 'reactome_analysis' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206140462,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3101,
+                "completion_tokens": 48,
+                "total_tokens": 3149,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3008
+                },
+                "prompt_cache_hit_tokens": 3008,
+                "prompt_cache_miss_tokens": 93
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_54008184-51e3-4bb4-818b-c09cfc32c4d1",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"go_analysis\", \"to_node\": \"statistical_test\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206145029,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_54008184-51e3-4bb4-818b-c09cfc32c4d1",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'go_analysis' to 'statistical_test' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206145059,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3188,
+                "completion_tokens": 38,
+                "total_tokens": 3226,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3136
+                },
+                "prompt_cache_hit_tokens": 3136,
+                "prompt_cache_miss_tokens": 52
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_d0fd2e61-1942-47a8-8db8-3f514555124a",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"kegg_analysis\", \"to_node\": \"statistical_test\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206149750,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_d0fd2e61-1942-47a8-8db8-3f514555124a",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'kegg_analysis' to 'statistical_test' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206149781,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3264,
+                "completion_tokens": 39,
+                "total_tokens": 3303,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3200
+                },
+                "prompt_cache_hit_tokens": 3200,
+                "prompt_cache_miss_tokens": 64
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_099d2cb4-2dcc-4ad4-87cf-2010f882fa3c",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"reactome_analysis\", \"to_node\": \"statistical_test\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206154813,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_099d2cb4-2dcc-4ad4-87cf-2010f882fa3c",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'reactome_analysis' to 'statistical_test' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206154845,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3342,
+                "completion_tokens": 39,
+                "total_tokens": 3381,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3264
+                },
+                "prompt_cache_hit_tokens": 3264,
+                "prompt_cache_miss_tokens": 78
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_a36ca314-8bd2-4e8a-ae2e-cdbd2b4a34e0",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"statistical_test\", \"to_node\": \"multiple_testing\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206159768,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_a36ca314-8bd2-4e8a-ae2e-cdbd2b4a34e0",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'statistical_test' to 'multiple_testing' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206159809,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3420,
+                "completion_tokens": 38,
+                "total_tokens": 3458,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3328
+                },
+                "prompt_cache_hit_tokens": 3328,
+                "prompt_cache_miss_tokens": 92
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_2c5bece8-65f1-4660-964e-643549a4fe58",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"multiple_testing\", \"to_node\": \"result_evaluation\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206164861,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_2c5bece8-65f1-4660-964e-643549a4fe58",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'multiple_testing' to 'result_evaluation' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206164886,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3496,
+                "completion_tokens": 38,
+                "total_tokens": 3534,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3456
+                },
+                "prompt_cache_hit_tokens": 3456,
+                "prompt_cache_miss_tokens": 40
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_b7fc1cc1-c005-4d80-99bf-258aa7f15b14",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"result_evaluation\", \"to_node\": \"visualization\", \"label\": \"结果显著\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206170365,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_b7fc1cc1-c005-4d80-99bf-258aa7f15b14",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'result_evaluation' to 'visualization' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206170395,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3572,
+                "completion_tokens": 44,
+                "total_tokens": 3616,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3520
+                },
+                "prompt_cache_hit_tokens": 3520,
+                "prompt_cache_miss_tokens": 52
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_1be75a60-ae65-4802-8866-266a35f0657e",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"result_evaluation\", \"to_node\": \"method_selection\", \"label\": \"结果不显著\\n重新选择方法\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206176072,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_1be75a60-ae65-4802-8866-266a35f0657e",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'result_evaluation' to 'method_selection' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206176103,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3653,
+                "completion_tokens": 50,
+                "total_tokens": 3703,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3584
+                },
+                "prompt_cache_hit_tokens": 3584,
+                "prompt_cache_miss_tokens": 69
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_8cb5be14-8ddb-4462-8781-96d0dc1846d4",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"visualization\", \"to_node\": \"biological_interpretation\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206181258,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_8cb5be14-8ddb-4462-8781-96d0dc1846d4",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'visualization' to 'biological_interpretation' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206181278,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3741,
+                "completion_tokens": 38,
+                "total_tokens": 3779,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3648
+                },
+                "prompt_cache_hit_tokens": 3648,
+                "prompt_cache_miss_tokens": 93
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_4eec0fde-dc0c-4360-a371-2c43e89638b9",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"biological_interpretation\", \"to_node\": \"report_generation\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206186487,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_4eec0fde-dc0c-4360-a371-2c43e89638b9",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'biological_interpretation' to 'report_generation' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206186503,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3817,
+                "completion_tokens": 39,
+                "total_tokens": 3856,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3776
+                },
+                "prompt_cache_hit_tokens": 3776,
+                "prompt_cache_miss_tokens": 41
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "id": "call_0_8b7dfeb4-43d8-4667-ae45-712328da11cd",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add_edge",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"from_node\": \"report_generation\", \"to_node\": \"end\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206191402,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_8b7dfeb4-43d8-4667-ae45-712328da11cd",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edge from 'report_generation' to 'end' added to flowchart 'gene_enrichment_analysis' successfully"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206191434,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3895,
+                "completion_tokens": 36,
+                "total_tokens": 3931,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3840
+                },
+                "prompt_cache_hit_tokens": 3840,
+                "prompt_cache_miss_tokens": 55
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "现在渲染为PDF格式：",
+            "tool_calls": [
+              {
+                "id": "call_0_9988ac4d-bad7-48f3-bcbe-03f877bc6383",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "render_flowchart",
+                  "arguments": "{\"flowchart_id\": \"gene_enrichment_analysis\", \"output_format\": \"pdf\"}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206196413,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_9988ac4d-bad7-48f3-bcbe-03f877bc6383",
+            "content": [
+              {
+                "type": "text",
+                "text": "Flowchart 'gene_enrichment_analysis' rendered successfully to output/gene_enrichment_analysis.pdf"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756206196727,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 3967,
+                "completion_tokens": 35,
+                "total_tokens": 4002,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3904
+                },
+                "prompt_cache_hit_tokens": 3904,
+                "prompt_cache_miss_tokens": 63
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "我已经为您创建了一个详细的基因富集分析流程图，包含以下特点：\n\n## 流程图特点：\n1. **多支路设计**：包含数据质量检查分支、多种分析方法选择支路\n2. **详细步骤**：从数据输入到最终报告生成的完整流程\n3. **决策节点**：包含数据质量检查、方法选择、结果评估等决策点\n4. **循环反馈**：结果不显著时可以重新选择分析方法\n\n## 主要节点包括：\n- 数据输入和质量检查\n- 三种主要富集分析方法（GO、KEGG、Reactome）\n- 统计检验和多重校正\n- 结果评估和可视化\n- 生物学解释和报告生成\n\n流程图已成功渲染为PDF格式，保存在 `output/gene_enrichment_analysis.pdf` 文件中。这个流程图涵盖了基因富集分析的完整工作流程，包括数据处理、分析方法选择、统计检验、结果解释等关键步骤，非常适合用于教学或实验指导。",
+            "extraInfo": {
+              "created": 1756206209565,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 4037,
+                "completion_tokens": 203,
+                "total_tokens": 4240,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3968
+                },
+                "prompt_cache_hit_tokens": 3968,
+                "prompt_cache_miss_tokens": 69
+              },
+              "enableXmlWrapper": false
+            }
+          }
+        ],
+        "parallelMode": false,
+        "parallelChats": [],
+        "selectedModels": [],
+        "settings": {
+          "modelIndex": 0,
+          "enableTools": [
+            {
+              "name": "create_flowchart",
+              "description": "Create a new flowchart from text description or use a template",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "template": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id"
+                ]
+              },
+              "enabled": true
+            },
+            {
+              "name": "render_flowchart",
+              "description": "Render a flowchart to various formats (png, svg, pdf)",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  },
+                  "output_format": {
+                    "type": "string"
+                  },
+                  "output_dir": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id"
+                ]
+              },
+              "enabled": true
+            },
+            {
+              "name": "add_node",
+              "description": "Add a new node to an existing flowchart",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  },
+                  "node_id": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "shape": {
+                    "type": "string"
+                  },
+                  "style": {
+                    "type": "string"
+                  },
+                  "fillcolor": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id",
+                  "node_id"
+                ]
+              },
+              "enabled": true
+            },
+            {
+              "name": "add_edge",
+              "description": "Add a new edge between nodes in a flowchart",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  },
+                  "from_node": {
+                    "type": "string"
+                  },
+                  "to_node": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "from_port": {
+                    "type": "string"
+                  },
+                  "to_port": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id",
+                  "from_node",
+                  "to_node"
+                ]
+              },
+              "enabled": true
+            },
+            {
+              "name": "remove_node",
+              "description": "Remove a node and its associated edges from a flowchart",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  },
+                  "node_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id",
+                  "node_id"
+                ]
+              },
+              "enabled": true
+            },
+            {
+              "name": "list_flowcharts",
+              "description": "List all available flowcharts",
+              "inputSchema": {
+                "type": "object",
+                "properties": {}
+              },
+              "enabled": true
+            },
+            {
+              "name": "get_flowchart_info",
+              "description": "Get detailed information about a specific flowchart",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id"
+                ]
+              },
+              "enabled": true
+            },
+            {
+              "name": "list_templates",
+              "description": "List all available flowchart templates",
+              "inputSchema": {
+                "type": "object",
+                "properties": {}
+              },
+              "enabled": true
+            },
+            {
+              "name": "export_flowchart",
+              "description": "Export flowchart data to JSON format",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  },
+                  "output_dir": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id"
+                ]
+              },
+              "enabled": true
+            },
+            {
+              "name": "import_flowchart",
+              "description": "Import flowchart data from JSON file",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  },
+                  "json_file_path": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id",
+                  "json_file_path"
+                ]
+              },
+              "enabled": true
+            },
+            {
+              "name": "add_record_node",
+              "description": "Add a record-type node with multiple fields to a flowchart",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  },
+                  "node_id": {
+                    "type": "string"
+                  },
+                  "fields": {
+                    "type": "string"
+                  },
+                  "style": {
+                    "type": "string"
+                  },
+                  "fillcolor": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id",
+                  "node_id",
+                  "fields"
+                ]
+              },
+              "enabled": true
+            },
+            {
+              "name": "update_record_node",
+              "description": "Update fields in an existing record node",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  },
+                  "node_id": {
+                    "type": "string"
+                  },
+                  "fields": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id",
+                  "node_id",
+                  "fields"
+                ]
+              },
+              "enabled": true
+            },
+            {
+              "name": "get_graphviz_code",
+              "description": "Get the Graphviz DOT code for a flowchart",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "flowchart_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "flowchart_id"
+                ]
+              },
+              "enabled": true
+            }
+          ],
+          "enableWebSearch": false,
+          "temperature": 0.6,
+          "contextLength": 100,
+          "systemPrompt": "",
+          "enableXmlWrapper": false,
+          "parallelToolCalls": true
+        }
+      }
+    }
+  ]
+}

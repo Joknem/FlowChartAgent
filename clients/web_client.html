@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow Chart Agent - Web Client</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .header {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .status {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .status.connected {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.disconnected {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        .status.connected .status-dot {
+            background-color: #28a745;
+        }
+        .status.disconnected .status-dot {
+            background-color: #dc3545;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .events-container {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: #f8f9fa;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .event {
+            margin-bottom: 10px;
+            padding: 5px;
+            border-left: 3px solid #007bff;
+            background-color: white;
+            border-radius: 3px;
+        }
+        .event.connection {
+            border-left-color: #28a745;
+        }
+        .event.flowchart_created {
+            border-left-color: #17a2b8;
+        }
+        .event.node_added {
+            border-left-color: #ffc107;
+        }
+        .event.edge_added {
+            border-left-color: #6f42c1;
+        }
+        .event.node_removed {
+            border-left-color: #dc3545;
+        }
+        .event.heartbeat {
+            border-left-color: #6c757d;
+            opacity: 0.7;
+        }
+        .event-time {
+            color: #666;
+            font-size: 12px;
+        }
+        .event-type {
+            font-weight: bold;
+            color: #333;
+        }
+        .event-data {
+            margin-top: 5px;
+            color: #555;
+        }
+        .controls {
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        .flowcharts-list {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+        .flowchart-item {
+            background-color: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+        .flowchart-name {
+            font-weight: bold;
+            color: #333;
+        }
+        .flowchart-stats {
+            color: #666;
+            font-size: 14px;
+        }
+        input, select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔄 Flow Chart Agent - Web Client</h1>
+            <p>实时流程图代理监控界面</p>
+        </div>
+
+        <div id="connection-status" class="status disconnected">
+            <div class="status-dot"></div>
+            <span id="status-text">未连接</span>
+        </div>
+
+        <div class="controls">
+            <button id="connect-btn" onclick="connectSSE()">连接</button>
+            <button id="disconnect-btn" onclick="disconnectSSE()" disabled>断开</button>
+            <button onclick="clearEvents()">清空事件</button>
+            <button onclick="loadFlowcharts()">刷新流程图</button>
+        </div>
+
+        <div class="container">
+            <h3>📊 流程图列表</h3>
+            <div id="flowcharts-list" class="flowcharts-list">
+                <p>点击"刷新流程图"加载数据...</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <h3>📡 实时事件流</h3>
+            <div id="events-container" class="events-container">
+                <p>等待事件...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let eventSource = null;
+        let isConnected = false;
+        const baseUrl = 'http://localhost:8000';
+        
+        const statusEl = document.getElementById('connection-status');
+        const statusTextEl = document.getElementById('status-text');
+        const connectBtn = document.getElementById('connect-btn');
+        const disconnectBtn = document.getElementById('disconnect-btn');
+        const eventsContainer = document.getElementById('events-container');
+        const flowchartsListEl = document.getElementById('flowcharts-list');
+
+        function updateConnectionStatus(connected) {
+            isConnected = connected;
+            
+            if (connected) {
+                statusEl.className = 'status connected';
+                statusTextEl.textContent = '已连接到 SSE 服务器';
+                connectBtn.disabled = true;
+                disconnectBtn.disabled = false;
+            } else {
+                statusEl.className = 'status disconnected';
+                statusTextEl.textContent = '未连接';
+                connectBtn.disabled = false;
+                disconnectBtn.disabled = true;
+            }
+        }
+
+        function connectSSE() {
+            if (eventSource) {
+                eventSource.close();
+            }
+
+            eventSource = new EventSource(`${baseUrl}/events`);
+            
+            eventSource.onopen = function(event) {
+                console.log('SSE连接已建立');
+                updateConnectionStatus(true);
+                addEvent('system', '🔗 SSE连接已建立', {});
+            };
+
+            eventSource.onmessage = function(event) {
+                try {
+                    const data = JSON.parse(event.data);
+                    handleSSEEvent(data);
+                } catch (e) {
+                    console.error('解析SSE数据失败:', e);
+                }
+            };
+
+            eventSource.onerror = function(event) {
+                console.error('SSE连接错误:', event);
+                updateConnectionStatus(false);
+                addEvent('system', '❌ SSE连接错误', {});
+                
+                // 自动重连
+                setTimeout(() => {
+                    if (!isConnected) {
+                        console.log('尝试重新连接...');
+                        connectSSE();
+                    }
+                }, 5000);
+            };
+        }
+
+        function disconnectSSE() {
+            if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+            }
+            updateConnectionStatus(false);
+            addEvent('system', '👋 已断开SSE连接', {});
+        }
+
+        function handleSSEEvent(eventData) {
+            const eventType = eventData.type || 'unknown';
+            const data = eventData.data || {};
+            const timestamp = eventData.timestamp || Date.now() / 1000;
+
+            addEvent(eventType, formatEventMessage(eventType, data), data, timestamp);
+            
+            // 如果是流程图相关事件，自动刷新流程图列表
+            if (['flowchart_created', 'node_added', 'edge_added', 'node_removed'].includes(eventType)) {
+                setTimeout(loadFlowcharts, 1000);
+            }
+        }
+
+        function formatEventMessage(eventType, data) {
+            switch (eventType) {
+                case 'connection':
+                    return `✅ ${data.message || '已连接'}`;
+                    
+                case 'heartbeat':
+                    return '💓 心跳检测';
+                    
+                case 'flowchart_created':
+                    const template = data.template ? ` (模板: ${data.template})` : '';
+                    return `➕ 创建流程图: ${data.flowchart_id}${template}`;
+                    
+                case 'node_added':
+                    const node = data.node || {};
+                    return `🔘 添加节点: ${node.id} (${node.shape || 'box'})`;
+                    
+                case 'edge_added':
+                    const edge = data.edge || {};
+                    return `➡️ 添加连接: ${edge.from} -> ${edge.to}`;
+                    
+                case 'node_removed':
+                    return `❌ 删除节点: ${data.node_id}`;
+                    
+                case 'flowchart_rendered':
+                    return `🖼️ 渲染流程图: ${data.flowchart_id} (${data.format})`;
+                    
+                default:
+                    return `📄 ${eventType}`;
+            }
+        }
+
+        function addEvent(eventType, message, data, timestamp = null) {
+            const time = timestamp ? new Date(timestamp * 1000) : new Date();
+            const timeStr = time.toLocaleTimeString();
+            
+            const eventEl = document.createElement('div');
+            eventEl.className = `event ${eventType}`;
+            
+            eventEl.innerHTML = `
+                <div class="event-time">${timeStr}</div>
+                <div class="event-type">${eventType.toUpperCase()}</div>
+                <div class="event-data">${message}</div>
+            `;
+            
+            eventsContainer.insertBefore(eventEl, eventsContainer.firstChild);
+            
+            // 限制显示的事件数量
+            const events = eventsContainer.children;
+            if (events.length > 100) {
+                eventsContainer.removeChild(events[events.length - 1]);
+            }
+        }
+
+        function clearEvents() {
+            eventsContainer.innerHTML = '<p>等待事件...</p>';
+        }
+
+        async function loadFlowcharts() {
+            try {
+                const response = await fetch(`${baseUrl}/api/flowcharts`);
+                const data = await response.json();
+                
+                const flowcharts = data.flowcharts || {};
+                const flowchartsCount = Object.keys(flowcharts).length;
+                
+                let html = `<h4>流程图总数: ${flowchartsCount}</h4>`;
+                
+                if (flowchartsCount === 0) {
+                    html += '<p>暂无流程图</p>';
+                } else {
+                    for (const [fcId, fcInfo] of Object.entries(flowcharts)) {
+                        html += `
+                            <div class="flowchart-item">
+                                <div class="flowchart-name">${fcId}</div>
+                                <div class="flowchart-stats">
+                                    ${fcInfo.nodes} 个节点, ${fcInfo.edges} 个连接 
+                                    (类型: ${fcInfo.type})
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+                
+                flowchartsListEl.innerHTML = html;
+                
+            } catch (error) {
+                console.error('加载流程图失败:', error);
+                flowchartsListEl.innerHTML = '<p style="color: red;">加载失败: ' + error.message + '</p>';
+            }
+        }
+
+        // 页面加载时自动连接
+        window.addEventListener('load', () => {
+            loadFlowcharts();
+            // 自动连接SSE
+            setTimeout(connectSSE, 1000);
+        });
+
+        // 页面关闭时断开连接
+        window.addEventListener('beforeunload', () => {
+            disconnectSSE();
+        });
+    </script>
+</body>
+</html>

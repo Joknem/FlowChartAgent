@@ -1,0 +1,213 @@
+{
+  "clientId": "389ccc2a-cc2a-5ccc2a1fbc8-8ccc2a1fbc8bf0d-8bf0d35d",
+  "currentIndex": 2,
+  "tabs": [
+    {
+      "name": "工具",
+      "icon": "icon-tool",
+      "type": "blank",
+      "componentIndex": 2,
+      "storage": {
+        "activeNames": [
+          0
+        ],
+        "autoDetectDiagram": {
+          "edges": [],
+          "views": []
+        },
+        "formData": {
+          "a": 2,
+          "b": 9
+        },
+        "currentToolName": "add",
+        "lastToolCallResponse": {
+          "content": [
+            {
+              "type": "text",
+              "text": "11"
+            }
+          ],
+          "structuredContent": {
+            "result": 11
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "name": "资源",
+      "icon": "icon-file",
+      "type": "blank",
+      "componentIndex": 0,
+      "storage": {
+        "activeNames": [
+          0
+        ],
+        "formData": {
+          "file_path": "/Users/joknem/Desktop/workspace/flow_chart_agent/main.py"
+        },
+        "lastResourceReadResponse": "McpError: MCP error 0: Unknown resource: file:///Users/joknem/Desktop/workspace/flow_chart_agent/main.py",
+        "templateActiveNames": [
+          0
+        ],
+        "currentType": "template",
+        "currentResourceName": "get_file_content"
+      }
+    },
+    {
+      "name": "交互测试",
+      "icon": "icon-robot",
+      "type": "blank",
+      "componentIndex": 3,
+      "storage": {
+        "activeNames": [
+          0
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "请帮我计算一下 123 + 1313 等于多少",
+            "extraInfo": {
+              "created": 1756050560097,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "我来帮您计算 123 + 1313。",
+            "tool_calls": [
+              {
+                "id": "call_0_70d214ac-b05a-413d-8da9-a0bd093070dc",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "add",
+                  "arguments": "{\"a\": 123, \"b\": 1313}"
+                }
+              }
+            ],
+            "extraInfo": {
+              "created": 1756050564666,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "tool",
+            "index": 0,
+            "tool_call_id": "call_0_70d214ac-b05a-413d-8da9-a0bd093070dc",
+            "content": [
+              {
+                "type": "text",
+                "text": "1436"
+              }
+            ],
+            "extraInfo": {
+              "created": 1756050564692,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 166,
+                "completion_tokens": 30,
+                "total_tokens": 196,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "prompt_cache_hit_tokens": 0,
+                "prompt_cache_miss_tokens": 166
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "123 + 1313 = 1436",
+            "extraInfo": {
+              "created": 1756050568689,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 211,
+                "completion_tokens": 9,
+                "total_tokens": 220,
+                "prompt_tokens_details": {
+                  "cached_tokens": 192
+                },
+                "prompt_cache_hit_tokens": 192,
+                "prompt_cache_miss_tokens": 19
+              },
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "user",
+            "content": "明天武汉是什么天气",
+            "extraInfo": {
+              "created": 1756050687260,
+              "state": "success",
+              "serverName": "deepseek",
+              "enableXmlWrapper": false
+            }
+          },
+          {
+            "role": "assistant",
+            "content": "目前我无法获取武汉明天的天气预报信息。我的工具主要专注于数学计算功能，暂时没有天气查询的能力。\n\n您可以考虑通过以下方式获取武汉的天气预报：\n- 查看天气预报网站或应用（如中国天气网、墨迹天气等）\n- 使用手机自带的天气应用\n- 询问语音助手（如Siri、小爱同学等）\n\n如果您有其他数学计算方面的问题，我很乐意为您提供帮助。",
+            "extraInfo": {
+              "created": 1756050694744,
+              "state": "success",
+              "serverName": "deepseek",
+              "usage": {
+                "prompt_tokens": 228,
+                "completion_tokens": 89,
+                "total_tokens": 317,
+                "prompt_tokens_details": {
+                  "cached_tokens": 192
+                },
+                "prompt_cache_hit_tokens": 192,
+                "prompt_cache_miss_tokens": 36
+              },
+              "enableXmlWrapper": false
+            }
+          }
+        ],
+        "parallelMode": false,
+        "parallelChats": [],
+        "selectedModels": [],
+        "settings": {
+          "modelIndex": 0,
+          "enableTools": [
+            {
+              "name": "add",
+              "description": "Add two numbers",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "a": {
+                    "type": "integer"
+                  },
+                  "b": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "a",
+                  "b"
+                ]
+              },
+              "enabled": true
+            }
+          ],
+          "enableWebSearch": false,
+          "temperature": 0.6,
+          "contextLength": 100,
+          "systemPrompt": "",
+          "enableXmlWrapper": false,
+          "parallelToolCalls": true
+        }
+      }
+    }
+  ]
+}
